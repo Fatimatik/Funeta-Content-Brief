@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Funeta Filming Brief</title>
+<meta name="claude:search" content="A one-page mobile filming brief for Funeta TikTok Shop creators. Creators tap their product (stationery, pop-its, rubber ducks, playdough, plush and more) and see only their own step-by-step video checklist. Looks like a simple tap-to-choose form or app.">
+<style>
+:root{--bg:#fff8f1;--card:#fff;--ink:#2a2118;--mute:#6d6256;--line:#eadfd2;--acc:#e8590c;--acc-ink:#fff;--soft:#fff0e3;--bad:#b3261e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1612;--card:#262019;--ink:#f4ece3;--mute:#b3a698;--line:#3a3128;--acc:#ff8a4c;--acc-ink:#1b1612;--soft:#33271c;--bad:#ff8f87}}
+:root[data-theme="dark"]{--bg:#1b1612;--card:#262019;--ink:#f4ece3;--mute:#b3a698;--line:#3a3128;--acc:#ff8a4c;--acc-ink:#1b1612;--soft:#33271c;--bad:#ff8f87}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:560px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:18px;margin:0 0 10px}
+.sub{color:var(--mute);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--acc);color:var(--acc-ink);font-size:13px;font-weight:700;margin-right:8px}
+label.ck{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+label.ck:first-of-type{border-top:0}
+input[type=checkbox]{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--acc)}
+input:checked+span{opacity:.55}
+.grp{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:14px 0 6px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button{font:inherit;font-weight:700;padding:14px 8px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:52px}
+button.on{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.say{background:var(--soft);border-radius:12px;padding:12px 14px;margin:0 0 12px}
+.say b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.say p{margin:4px 0 0;font-size:18px;font-weight:600}
+.t{font-size:12px;font-weight:700;color:var(--acc)}
+.step b{display:block}.step small{display:block;color:var(--mute)}
+.warn{border-left:4px solid var(--bad);padding:6px 12px;margin:10px 0 0;font-size:15px}
+a.btn{display:inline-block;margin-top:6px;padding:8px 14px;border-radius:10px;background:var(--acc);color:var(--acc-ink);font-weight:700;text-decoration:none}
+details{margin-top:6px}summary{cursor:pointer;font-weight:700}
+details p{margin:8px 0}
+#plan{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>Funeta Filming Brief</h1>
+<p class="sub">30-pack non-candy class favors · film a 15–25 sec video · about 5 minutes</p>
+
+<section class="card">
+<h2><span class="n">1</span>Do these two things first</h2>
+<label class="ck"><input type="checkbox"><span><b>Fill out the 20-second creator form</b><br>It unlocks your VIP perks on your first sale.<br><span id="form"></span></span></label>
+<label class="ck"><input type="checkbox"><span><b>Turn ON “Ad Authorization” before you post</b><br>This lets us put ad spend behind your video.</span></label>
+</section>
+
+<section class="card">
+<h2><span class="n">2</span>Tap the product you were sent</h2>
+<div id="chips"></div>
+</section>
+
+<section class="card" id="plan" aria-live="polite">
+<h2 id="ptitle"></h2>
+<div class="say"><b>Say this first</b><p id="psay"></p></div>
+<div id="psteps"></div>
+<div class="warn" id="pwarn" hidden></div>
+</section>
+
+<section class="card">
+<h2>Every video, always</h2>
+<p style="margin:0">Say “30-pack,” “non-candy,” and “allergy-friendly.” Film in bright daylight or tabletop light. Start mid-action, never with “Hey guys.”</p>
+<details><summary>Need a different opening line?</summary>
+<p><b>School rules:</b> “When your kid’s school says ‘no candy allowed,’ this 30-pack covers the entire class in one box.”</p>
+<p><b>Night before:</b> “POV: You didn’t stay up until midnight stuffing goodie bags because all 30 favors came ready to hand out.”</p>
+<p><b>Kids keep it:</b> “Parents, stop buying cheap party favors that end up in the trash. Look how fun these actually are.”</p>
+<p><b>Budget math:</b> “Teachers and parents, here are 30 individually ready gifts for around $1 per kid.”</p>
+</details>
+</section>
+</main>
+<script>
+var FORM_URL="https://docs.google.com/forms/d/e/1FAIpQLSfs1PydWZGl_7q5FUQW1WtT7ivthqzPT-KcQ9M0mfOmqN0b-Q/viewform?usp=publish-editor";
+var G=["Classroom & keepsakes","Fidgets & sports","Creative & preschool","Characters & active play"];
+var NOHEAL="Never say crystals heal, or that fidgets cure anxiety or ADHD.";
+var P=[
+["stationery","Stationery",0,"Dump all 30 sets onto a table, then zoom in on 1 full cup/set.","30 CLASSROOM GIFTS IN 1 BOX (NO CANDY)","“If you’re a parent or teacher dreading classroom party prep, this 30-pack saves hours of last-minute shopping.”","Show every piece inside one set (pens, erasers, sturdy cup) so buyers see it’s not tiny filler.",""],
+["heart-pop-its","Heart Pop-Its",0,"Rapidly pop bubbles near the mic, then zoom out to the 30-pack.","NO CANDY ALLOWED? GET THESE INSTEAD","“Kids actually keep these instead of throwing them away, and you get 30 ready-to-hand-out packs in one box.”","Press the silicone firmly on camera to show crisp snap-back and the clean card attachment.",NOHEAL],
+["heart-crystals","Heart Crystals",0,"Hold a polished stone in sunlight next to its card, then pan to all 30.","THE COOLEST NON-CANDY CLASS GIFT","“Skip the cheap plastic junk. Every kid gets a real polished heart stone with its own card.”","Show the natural stone weight, polish, and smooth edges up close in bright light.",NOHEAL],
+["rubber-ducks","Rubber Ducks",0,"Pour 30 colorful mini ducks onto a counter, or place one on a desk/Jeep dash.","30 KIDS = 1 BOX DONE (UNDER $1.20 EACH)","“Even older elementary kids go crazy for these, and you don’t have to assemble a thing.”","Mention that older kids love collecting and trading them (plus Jeep owners buy them for ducking cars).",""],
+["sunglasses","Sunglasses",0,"Rapidly swap 3 pairs on a kid, or fan all 30 wrapped pairs out.","INSTANT PARTY FAVOR FOR 30 KIDS","“Instead of spending $60 at the party store, here are 30 pairs of kids’ sunglasses ready for the whole class.”","Gently flex the temple arms on camera to show durable hinges and kid-sized fit.","Don’t claim UV ratings unless they’re printed on the listing."],
+["pop-its","Pop-Its",1,"Pop 3–4 bubbles right by the mic, then pull back to show all 30 packs.","30 KIDS COVERED (ZERO CANDY)","“If your kid’s school banned candy for class parties, this 30-pack of mini pop-its solves the whole list in one click.”","Hold one next to the card and press the bubbles to prove thick, bouncy silicone.",NOHEAL],
+["pop-tubes","Pop Tubes",1,"Stretch and bend a tube near the mic for crinkle ASMR, then loop it into a bracelet.","THE #1 QUIET-TIME & PARTY FAVOR","“Kids get obsessed with these stretch tubes, and you get a full classroom pack ready to hand out.”","Stretch, twist, and connect two tubes on camera to prove they don’t crack or lose shape.",NOHEAL],
+["sports-balls","Sports Balls",1,"Squeeze a mini foam ball hard in one hand and watch it rebound beside all 30.","FOR THE KID WHO LOVES SPORTS","“Skip the sugary treats. Every kid in class gets their own mini sports ball with a matching card.”","Squeeze and bounce one on a desk to prove the soft, slow-rise foam quality.",""],
+["playdough","Playdough",2,"Pop open a mini tub, press a thumb into fresh soft dough, then pan to all 30.","PRESCHOOL & KINDER FAVOR DONE","“Parents of toddlers and preschoolers, this 30-pack of mini playdough favors saves you from late-night goodie bag assembly.”","Open a fresh tub on camera and stretch/squish the dough right away to prove it’s soft.",""],
+["watercolor","Watercolor",2,"Dip the included mini brush in water, swirl color onto paper, then show the 30-pack.","SCREEN-FREE GIFT UNDER $1.25/KID","“Instead of another plastic toy that breaks in five minutes, give every kid in class their own mini watercolor paint set.”","Do a 2-second live brush swatch on white paper so parents see real pigment payoff.",""],
+["plush","Plush",3,"Hold a handful of mini plushies to camera, then clip one onto a backpack.","30 MINI PLUSHIES FOR THE WHOLE CLASS","“Look how cute these mini plush favors are. Every student gets an adorable keepsake they’ll clip straight onto their backpack.”","Gently tug the keychain loop/ears and show clean stitching up close.",""],
+["dinosaurs","Dinosaurs",3,"Line up a mini dino parade across a table, or show a kid grabbing one from a bag.","DINO-OBSESSED CLASSROOM WIN","“If you’re shopping for a birthday party or class exchange, this 30-pack of dinosaur favors is an instant hit with boys and girls.”","Show crisp dino details up close in bright light, next to the matching gift card.",""],
+["foam-airplanes","Foam Airplanes",3,"Toss one assembled glider across the room, then show all 30 flat-packed sets.","NO CANDY, JUST PURE FUN (30-PACK)","“Forget candy. Watch how far these little foam airplanes actually fly, and you get 30 of them in one box.”","Slide the wing into the body in 2 seconds on camera, then toss it safely onto a couch or wall.",""]
+];
+var $=function(s){return document.querySelector(s)};
+$("#form").innerHTML=FORM_URL?'<a class="btn" href="'+FORM_URL+'" target="_blank" rel="noopener">Open the creator form</a>':"[INSERT GOOGLE FORM LINK]";
+var chips=$("#chips");
+G.forEach(function(g,i){
+  var h=document.createElement("div");h.className="grp";h.textContent=g;chips.appendChild(h);
+  var w=document.createElement("div");w.className="row";
+  P.filter(function(p){return p[2]===i}).forEach(function(p){
+    var b=document.createElement("button");b.textContent=p[1];b.setAttribute("data-id",p[0]);
+    b.onclick=function(){try{location.hash=p[0]}catch(e){}show(p[0],true)};
+    w.appendChild(b);
+  });
+  chips.appendChild(w);
+});
+function row(t,h,s){return '<label class="ck step"><input type="checkbox"><span><span class="t">'+t+'</span><b>'+h+'</b><small>'+s+'</small></span></label>'}
+function show(id,scroll){
+  var p=P.filter(function(x){return x[0]===id})[0];
+  document.querySelectorAll("#chips button").forEach(function(b){b.classList.toggle("on",!!p&&b.getAttribute("data-id")===id)});
+  $("#plan").style.display=p?"block":"none";
+  if(!p)return;
+  $("#ptitle").textContent="Your plan: "+p[1];
+  $("#psay").textContent=p[5];
+  $("#psteps").innerHTML=
+    row("0:00–0:03","Hook","Open with: "+p[3]+"<br>On-screen text: <b style='display:inline'>"+p[4]+"</b><br>Say the line above.")+
+    row("0:03–0:08","Show all 30","Pan across all 30 items and cards spread on a bright tabletop.")+
+    row("0:08–0:15","Prove the quality",p[6])+
+    row("0:15–0:20","Call to action","Point to the orange shopping cart and tell parents to order early before party week sells out.")+
+    row("After posting","Send us your Spark Ad code","Tap the 3 dots (...) on your video, then Ad Settings, then Generate Code (60 Days). Copy it and reply with it in our DM.");
+  var w=$("#pwarn");w.hidden=!p[7];w.textContent=p[7]?"Don’t: "+p[7].replace(/^Don’t /,""):"";
+  if(p[7]&&p[7].indexOf("Never")===0)w.textContent="Don’t make medical claims. "+p[7];
+  if(scroll)$("#plan").scrollIntoView({behavior:"smooth",block:"start"});
+}
+window.addEventListener("hashchange",function(){show(location.hash.slice(1),false)});
+show(location.hash.slice(1),false);
+</script>
+</body>
+</html>
